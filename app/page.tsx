@@ -5,67 +5,117 @@ import { useState } from "react";
 export default function Home() {
   const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
+  const [videoUrl, setVideoUrl] = useState("");
+  const [history, setHistory] = useState<{ prompt: string; video: string }[]>([]);
 
   const generateVideo = () => {
-    setLoading(true);
-    setVideoReady(false);
+    if (!prompt.trim()) return;
 
+    setLoading(true);
+    setVideoUrl("");
+
+    // Fake AI response (we will replace with real AI later)
     setTimeout(() => {
+      const fakeVideo =
+        "https://www.w3schools.com/html/mov_bbb.mp4";
+
+      setVideoUrl(fakeVideo);
+
+      const newItem = { prompt, video: fakeVideo };
+
+      setHistory([newItem, ...history]);
+
       setLoading(false);
-      setVideoReady(true);
-    }, 2500);
+    }, 2000);
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-blue-500 flex items-center justify-center p-6">
-      
-      <div className="bg-white/90 backdrop-blur-lg shadow-2xl rounded-2xl p-8 w-full max-w-2xl">
+    <div className="h-screen flex bg-gray-900 text-white">
 
-        <h1 className="text-4xl font-extrabold text-center text-gray-800">
-          🎬 AI Video Generator
-        </h1>
+      {/* Sidebar (History) */}
+      <div className="w-80 bg-gray-950 p-4 overflow-y-auto">
+        <h2 className="text-xl font-bold mb-4">History</h2>
 
-        <p className="text-center text-gray-600 mt-2">
-          Turn your imagination into videos using AI
-        </p>
-
-        <textarea
-          className="w-full mt-6 p-4 border rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500"
-          rows={5}
-          placeholder="Example: A futuristic city flying in space with neon lights..."
-          value={prompt}
-          onChange={(e) => setPrompt(e.target.value)}
-        />
-
-        <button
-          onClick={generateVideo}
-          className="w-full mt-4 bg-gradient-to-r from-purple-600 to-pink-500 text-white py-3 rounded-xl font-semibold hover:scale-105 transition"
-        >
-          Generate Video
-        </button>
-
-        {loading && (
-          <p className="text-center mt-4 text-purple-700 font-semibold">
-            Generating your video... ⏳
-          </p>
+        {history.length === 0 && (
+          <p className="text-gray-500 text-sm">No videos yet</p>
         )}
 
-        {videoReady && (
-          <div className="mt-6">
-            <video
-              className="w-full rounded-xl shadow-lg"
-              controls
-              src="https://www.w3schools.com/html/mov_bbb.mp4"
-            />
+        {history.map((item, i) => (
+          <div key={i} className="mb-4 bg-gray-800 p-2 rounded">
+            <p className="text-sm text-gray-300">{item.prompt}</p>
 
-            <p className="mt-3 text-gray-700">
-              Prompt: {prompt}
-            </p>
+            <a
+              href={item.video}
+              download
+              className="text-blue-400 text-sm underline"
+            >
+              Download Video
+            </a>
           </div>
-        )}
+        ))}
       </div>
 
-    </main>
+      {/* Main Chat Area */}
+      <div className="flex-1 flex flex-col">
+
+        {/* Header */}
+        <div className="p-4 border-b border-gray-700 text-center font-bold text-lg">
+          AI Video Generator (Make your wishes)
+        </div>
+
+        {/* Output */}
+        <div className="flex-1 flex flex-col items-center justify-center p-6">
+
+          {loading && (
+            <p className="text-green-400 text-lg">
+              Generating video...
+            </p>
+          )}
+
+          {videoUrl && (
+            <div className="w-full max-w-2xl">
+              <video
+                src={videoUrl}
+                controls
+                className="w-full rounded-lg"
+              />
+
+              <div className="mt-3 flex justify-between items-center">
+                <p className="text-sm text-gray-300">
+                  Prompt: {history[0]?.prompt}
+                </p>
+
+                <a
+                  href={videoUrl}
+                  download
+                  className="bg-blue-600 px-3 py-1 rounded text-sm"
+                >
+                  Download
+                </a>
+              </div>
+            </div>
+          )}
+
+        </div>
+
+        {/* Input Box */}
+        <div className="p-4 border-t border-gray-700 flex gap-2">
+          <input
+            className="flex-1 p-3 rounded bg-gray-800 outline-none"
+            placeholder="Type your AI video prompt..."
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+          />
+
+          <button
+            onClick={generateVideo}
+            className="bg-green-500 px-5 py-2 rounded font-semibold"
+          >
+            Generate
+          </button>
+        </div>
+
+      </div>
+    </div>
   );
 }
