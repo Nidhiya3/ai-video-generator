@@ -14,56 +14,58 @@ export default function Home() {
     setTimeout(() => {
       setLoading(false);
       setVideoReady(true);
-    }, 3000);
+    }, 2500);
   };
 
   return (
-    <main className="min-h-screen bg-gray-100 flex flex-col items-center p-10">
-      <h1 className="text-5xl font-bold mt-10">
-        AI Video Generator
-      </h1>
+    <main className="min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-blue-500 flex items-center justify-center p-6">
+      
+      <div className="bg-white/90 backdrop-blur-lg shadow-2xl rounded-2xl p-8 w-full max-w-2xl">
 
-      <p className="text-gray-600 mt-3">
-        Generate AI videos from simple text prompts
-      </p>
+        <h1 className="text-4xl font-extrabold text-center text-gray-800">
+          🎬 AI Video Generator
+        </h1>
 
-      <textarea
-        className="w-full max-w-2xl h-40 p-4 mt-10 border rounded-lg bg-white"
-        placeholder="Example: A lion riding a motorcycle through New York City"
-        value={prompt}
-        onChange={(e) => setPrompt(e.target.value)}
-      />
+        <p className="text-center text-gray-600 mt-2">
+          Turn your imagination into videos using AI
+        </p>
 
-      <button
-        onClick={generateVideo}
-        className="mt-6 px-8 py-3 bg-black text-white rounded-lg"
-      >
-        Generate Video
-      </button>
+        <textarea
+          className="w-full mt-6 p-4 border rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500"
+          rows={5}
+          placeholder="Example: A futuristic city flying in space with neon lights..."
+          value={prompt}
+          onChange={(e) => setPrompt(e.target.value)}
+        />
 
-      {loading && (
-        <div className="mt-8 text-lg font-semibold">
-          Generating Video...
-        </div>
-      )}
+        <button
+          onClick={generateVideo}
+          className="w-full mt-4 bg-gradient-to-r from-purple-600 to-pink-500 text-white py-3 rounded-xl font-semibold hover:scale-105 transition"
+        >
+          Generate Video
+        </button>
 
-      {videoReady && (
-        <div className="mt-8 w-full max-w-2xl bg-white rounded-lg shadow-lg p-6">
-          <h2 className="text-xl font-bold mb-4">
-            Generated Video
-          </h2>
-
-          <video
-            controls
-            className="w-full rounded-lg"
-            src="https://www.w3schools.com/html/mov_bbb.mp4"
-          />
-
-          <p className="mt-4">
-            Prompt: {prompt}
+        {loading && (
+          <p className="text-center mt-4 text-purple-700 font-semibold">
+            Generating your video... ⏳
           </p>
-        </div>
-      )}
+        )}
+
+        {videoReady && (
+          <div className="mt-6">
+            <video
+              className="w-full rounded-xl shadow-lg"
+              controls
+              src="https://www.w3schools.com/html/mov_bbb.mp4"
+            />
+
+            <p className="mt-3 text-gray-700">
+              Prompt: {prompt}
+            </p>
+          </div>
+        )}
+      </div>
+
     </main>
   );
 }
